@@ -95,6 +95,10 @@ class MessagesWidget(QWidget):
         self._messages_tree.mousePressEvent = self._handle_mouse_press
 
         self._browsers = []
+        # The rows added together (the request and the response of a service,
+        # or the goal, result and feedback of an action) have the same group,
+        # to be removed together
+        self._next_group = 0
 
     def _refresh_packages(self, mode=message_helpers.MSG_MODE):
         packages = sorted(
@@ -148,6 +152,7 @@ class MessagesWidget(QWidget):
                '/' + self._msgs_combo.currentText())
 
         self._logger.debug(f'_add_message msg={msg}')
+        first_row = self._messages_tree.model().rowCount()
 
         if self._mode == message_helpers.MSG_MODE:
             msg_class = get_message(msg)()
@@ -179,6 +184,11 @@ class MessagesWidget(QWidget):
                                                     self.tr('Action Feedback'),
                                                     msg + '/Feedback',
                                                     msg + '/Feedback')
+
+        model = self._messages_tree.model()
+        for row in range(first_row, model.rowCount()):
+            model.item(row).setData(self._next_group, Qt.ItemDataRole.UserRole)
+        self._next_group += 1
 
         self._messages_tree._recursive_set_editable(
             self._messages_tree.model().invisibleRootItem(), False)
@@ -259,7 +269,19 @@ class MessagesWidget(QWidget):
                 self._browsers[-1].show()
 
         if action == remove_action:
-            self._messages_tree.model().removeRow(selected[0].row())
+            self._remove_message(selected[0])
+
+    def _remove_message(self, index):
+        """Remove the message of the given row, with the rows that were added with it."""
+        # The row may be a field: find the top level row of its message
+        while index.parent().isValid():
+            index = index.parent()
+        model = self._messages_tree.model()
+        group = model.item(index.row()).data(Qt.ItemDataRole.UserRole)
+        rows = [row for row in range(model.rowCount())
+                if group is not None and model.item(row).data(Qt.ItemDataRole.UserRole) == group]
+        for row in reversed(rows or [index.row()]):
+            model.removeRow(row)
 
     def cleanup_browsers_on_close(self):
         for browser in self._browsers:
