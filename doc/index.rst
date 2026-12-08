@@ -68,7 +68,7 @@ Right click a row:
 
 * ``View Text`` opens a window with the definition of the type of the row, one field per line, like ``double[9] orientation_covariance``.
   For a field that is not a message, like ``double``, it only shows its type.
-* ``Remove message`` removes a message from the tree. Select its ``Msg Root`` row first: see :ref:`Known issues`.
+* ``Remove message`` removes the message of the selected row from the tree, even if a field of the message is selected.
 
 ``View Text`` shows the fields only. ``ros2 interface show`` shows the full definition, with the comments, the constants and the default values:
 
@@ -81,8 +81,6 @@ Right click a row:
 5. Known issues
 ---------------
 
-* ``Remove message`` removes the message at the row number of the selected row, counted from the top: with a field of the second message selected, it can remove the first message.
-  Select the ``Msg Root`` row of the message to remove.
 * ``View Text`` does nothing on a sequence of messages, like ``sequence<visualization_msgs/Marker>``, and prints ``ModuleNotFoundError: No module named 'sequence<visualization_msgs'`` in the terminal.
   Add the message of the sequence, like ``visualization_msgs/Marker``, instead.
 * ``rqt_msg`` needs ``get_message_constants_from_class()`` of ``rqt_py_common``, added by
