@@ -136,7 +136,8 @@ class MessagesWidget(QWidget):
             if msg_class is not None:
                 self._msgs.append(msg)
 
-        self._msgs = [x.split('/')[2] for x in self._msgs]
+        # The interfaces of a package come in no particular order
+        self._msgs = sorted(x.split('/')[2] for x in self._msgs)
 
         self._msgs_combo.clear()
         self._msgs_combo.addItems(self._msgs)
