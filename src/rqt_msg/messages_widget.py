@@ -31,6 +31,7 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 import os
+import re
 
 from ament_index_python.resources import get_resource
 
@@ -215,6 +216,11 @@ class MessagesWidget(QWidget):
 
             # We strip any array information for loading the python classes
             selected_type_bare = selected_type
+            # Arrays are shown as sequence<type>, or sequence<type, bound>:
+            # show the definition of their type
+            sequence_match = re.fullmatch(r'sequence<([^,>]+)(?:,\s*\d+)?>', selected_type_bare)
+            if sequence_match:
+                selected_type_bare = sequence_match.group(1)
             if selected_type_bare.find('[') >= 0:
                 selected_type_bare = selected_type_bare[:selected_type_bare.find('[')]
             # We use the number of '/' to determine of the selected type is a msg, action, srv,
