@@ -73,5 +73,5 @@ The first rows are the constants of the message, with their value and type.
 5. Remove the messages
 ----------------------
 
-Right click the ``Msg Root`` row of ``BatteryState``, and choose ``Remove message``. Then do the same for ``Imu``.
+Right click any row of ``BatteryState``, like one of its constants, and choose ``Remove message``. Then do the same for ``Imu``.
 The tree is empty again.
