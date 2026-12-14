@@ -34,6 +34,7 @@
 from python_qt_binding.QtGui import QStandardItem
 
 from rqt_py_common.message_helpers import get_message_constants_from_class
+from rqt_py_common.message_helpers import get_msg_type_name
 from rqt_py_common.message_tree_model import MessageTreeModel
 
 
@@ -44,6 +45,11 @@ class MessagesTreeModel(MessageTreeModel):
         self.setHorizontalHeaderLabels([self.tr('Tree'),
                                         self.tr('Type'),
                                         self.tr('Path')])
+
+    def _get_data_items_for_path(self, slot_name, slot_type_name, slot_path, **kwargs):
+        # Show the names of the types of the .msg files, like float64 instead of double
+        return super()._get_data_items_for_path(
+            slot_name, get_msg_type_name(slot_type_name), slot_path, **kwargs)
 
     def add_message(self, message_instance, message_name='', message_type='', message_path=''):
         super().add_message(message_instance, message_name, message_type, message_path)
