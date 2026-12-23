@@ -2,8 +2,8 @@
 Changelog for package rqt_msg
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.0.5 (2026-12-23)
+------------------
 * Document View Text on sequences (`#41 <https://github.com/ros-visualization/rqt_msg/issues/41>`_)
   Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * Document Remove message from any row (`#42 <https://github.com/ros-visualization/rqt_msg/issues/42>`_)
