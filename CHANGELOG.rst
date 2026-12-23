@@ -2,6 +2,25 @@
 Changelog for package rqt_msg
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Document View Text on sequences (`#41 <https://github.com/ros-visualization/rqt_msg/issues/41>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Document Remove message from any row (`#42 <https://github.com/ros-visualization/rqt_msg/issues/42>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix View Text on array fields (`#38 <https://github.com/ros-visualization/rqt_msg/issues/38>`_)
+  Arrays are shown as sequence<type>: strip it to find the type, which
+  failed with ModuleNotFoundError.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Sort the types of a package (`#44 <https://github.com/ros-visualization/rqt_msg/issues/44>`_)
+  They were listed in no particular order.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation (`#40 <https://github.com/ros-visualization/rqt_msg/issues/40>`_)
+  Usage guide, tutorial with the IMU and battery messages, screenshots,
+  and the known issues.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero
+
 2.0.4 (2026-09-04)
 ------------------
 * Added missing depencencies to package.xml (`#36 <https://github.com/ros-visualization/rqt_msg/issues/36>`_)
